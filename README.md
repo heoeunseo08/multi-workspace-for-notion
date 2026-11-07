@@ -175,6 +175,7 @@ Set `MWN_CONFIG_DIR` to use a different directory; point it at a private, owner-
 
 ## Known limitations
 
+- **Made for Claude Code and Claude Desktop only.** Other MCP clients such as Codex or Cursor are not supported or tested.
 - **claude.ai web and mobile are not supported.** Their custom connectors accept only remote URLs.
 - **Linux has not been tried on a real desktop yet**, only in CI and a container with GNOME Keyring and `zenity`. It needs a running Secret Service and `secret-tool`, and confirming a disconnect from Claude Desktop or the VS Code extension needs `zenity` or `kdialog`.
 - **Other open sessions see workspace changes after a restart.** A connect or disconnect takes effect at once in the session that made it; other running sessions keep their old list until they restart.
@@ -205,7 +206,6 @@ Set `MWN_CONFIG_DIR` to use a different directory; point it at a private, owner-
 - [x] Publish to npm, and test the extension in Claude Desktop
 - [x] macOS, Windows and Linux, each with its own credential store and system dialog
 - [x] Confirm every disconnect with the user, in Claude's dialog or a system dialog
-- [ ] Test other MCP clients, such as Codex
 
 ## Development
 

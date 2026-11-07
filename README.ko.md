@@ -173,6 +173,7 @@ claude mcp add --scope user multi-workspace -- node /absolute/path/to/multi-work
 
 ## 알려진 제약
 
+- **Claude Code와 Claude Desktop 전용입니다.** Codex나 Cursor 같은 다른 MCP 클라이언트는 지원하지 않고 시험하지도 않았습니다.
 - **claude.ai 웹과 모바일에서는 쓸 수 없습니다.** 웹과 모바일의 커스텀 커넥터는 원격 URL만 받습니다.
 - **Linux는 아직 실제 데스크톱에서 써 보지 않았습니다.** CI와 GNOME Keyring, `zenity`를 넣은 컨테이너에서만 시험했습니다. Linux에서는 Secret Service와 `secret-tool`이 필요하고, Claude Desktop이나 VS Code 확장에서 연결 해제를 확인하려면 `zenity`나 `kdialog`가 필요합니다.
 - **이미 열려 있는 다른 세션은 다시 시작해야 바뀐 워크스페이스를 봅니다.** 연결과 해제는 그 작업을 한 세션에서는 바로 반영되지만, 동시에 떠 있는 다른 세션은 다시 시작할 때까지 예전 목록을 씁니다.
@@ -203,7 +204,6 @@ claude mcp add --scope user multi-workspace -- node /absolute/path/to/multi-work
 - [x] npm에 배포하고, Claude Desktop에서 확장 시험하기
 - [x] macOS, Windows, Linux 지원: OS마다 자체 보관함과 시스템 확인 창 사용
 - [x] 연결 해제는 언제나 사용자 확인을 받기: Claude 확인 창 또는 시스템 확인 창
-- [ ] Codex 같은 다른 MCP 클라이언트에서 시험하기
 
 ## 개발
 
