@@ -3,7 +3,7 @@
 <p align="center"><em>One Claude Code, every Notion workspace. The official tools, untouched.</em></p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-0.4.1-111111?style=flat-square" alt="Version 0.4.1">
+  <img src="https://img.shields.io/badge/version-0.4.2-111111?style=flat-square" alt="Version 0.4.2">
   <img src="https://img.shields.io/badge/Claude%20Code-plugin-111111?style=flat-square" alt="Claude Code plugin">
   <img src="https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-111111?style=flat-square" alt="macOS, Windows, Linux">
   <img src="https://img.shields.io/badge/license-MIT-111111?style=flat-square" alt="MIT license">
@@ -15,7 +15,7 @@
 
 Use several Notion workspaces at the same time from Claude Code, with every tool the official Notion MCP server offers.
 
-> **Status: early development (v0.4.1).** Connecting workspaces and proxying the official tools work and have been tested with real workspaces on macOS and Windows, in Claude Code (terminal and VS Code extension) and Claude Desktop. Linux is tested in CI against a real GNOME Keyring and `zenity`. Several planned pieces are still missing; see [Roadmap](#roadmap) and [Known limitations](#known-limitations).
+> **Status: early development (v0.4.2).** Connecting workspaces and proxying the official tools work and have been tested with real workspaces on macOS and Windows, in Claude Code (terminal and VS Code extension) and Claude Desktop. Linux is tested in CI against a real GNOME Keyring and `zenity`. Several planned pieces are still missing; see [Roadmap](#roadmap) and [Known limitations](#known-limitations).
 >
 > This is an unofficial project. It is not affiliated with or endorsed by Notion Labs, Inc.
 
@@ -25,7 +25,7 @@ Notion's official MCP connector links one workspace per connection. To switch, y
 
 Claude Code does let you register that URL twice under different names, but:
 
-- every connection copies the full tool set (about 65 tools), so two workspaces mean about 130 tools and three mean about 195;
+- every connection copies the full tool set (about 75 tools), so two workspaces mean about 150 tools and three mean about 225;
 - you name each connection yourself, and nothing checks which workspace you actually picked on Notion's sign-in page, so `notion-work` can quietly end up pointing at your personal workspace;
 - nothing works across workspaces, such as searching all of them at once.
 

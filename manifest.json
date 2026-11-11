@@ -2,7 +2,7 @@
   "manifest_version": "0.2",
   "name": "multi-workspace-for-notion",
   "display_name": "Multi-Workspace for Notion",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "description": "Use several Notion workspaces at once, with every official Notion MCP tool. Unofficial; not affiliated with Notion.",
   "author": {
     "name": "heoeunseo"

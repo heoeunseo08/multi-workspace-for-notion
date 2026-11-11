@@ -1,6 +1,6 @@
 {
   "name": "multi-workspace",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "description": "Use several Notion workspaces at once in Claude Code, with every official Notion MCP tool. Unofficial; not affiliated with Notion.",
   "author": {
     "name": "heoeunseo"

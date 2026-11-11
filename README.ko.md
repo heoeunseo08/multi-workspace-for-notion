@@ -3,7 +3,7 @@
 <p align="center"><em>Claude Code 하나로 모든 Notion 워크스페이스를. 공식 도구는 그대로.</em></p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-0.4.1-111111?style=flat-square" alt="Version 0.4.1">
+  <img src="https://img.shields.io/badge/version-0.4.2-111111?style=flat-square" alt="Version 0.4.2">
   <img src="https://img.shields.io/badge/Claude%20Code-plugin-111111?style=flat-square" alt="Claude Code plugin">
   <img src="https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-111111?style=flat-square" alt="macOS, Windows, Linux">
   <img src="https://img.shields.io/badge/license-MIT-111111?style=flat-square" alt="MIT license">
@@ -15,7 +15,7 @@
 
 Claude Code에서 여러 Notion 워크스페이스를 동시에 쓸 수 있게 해 줍니다. 공식 Notion MCP 서버의 도구를 하나도 빠짐없이 그대로 씁니다.
 
-> **상태: 개발 초기 (v0.4.1).** 워크스페이스 연결과 공식 도구 전달은 동작하며, 실제 워크스페이스를 macOS와 Windows의 Claude Code(터미널, VS Code 확장)와 Claude Desktop에 연결해 시험했습니다. Linux는 CI에서 실제 GNOME Keyring과 `zenity`로 시험합니다. 계획한 기능 중 아직 없는 것이 여럿 있습니다. [로드맵](#로드맵)과 [알려진 제약](#알려진-제약)을 참고하세요.
+> **상태: 개발 초기 (v0.4.2).** 워크스페이스 연결과 공식 도구 전달은 동작하며, 실제 워크스페이스를 macOS와 Windows의 Claude Code(터미널, VS Code 확장)와 Claude Desktop에 연결해 시험했습니다. Linux는 CI에서 실제 GNOME Keyring과 `zenity`로 시험합니다. 계획한 기능 중 아직 없는 것이 여럿 있습니다. [로드맵](#로드맵)과 [알려진 제약](#알려진-제약)을 참고하세요.
 >
 > 비공식 프로젝트입니다. Notion Labs, Inc.와 관계가 없고 Notion의 승인을 받지 않았습니다.
 
@@ -25,7 +25,7 @@ Notion 공식 MCP 커넥터는 연결 하나에 워크스페이스 하나만 붙
 
 Claude Code에서는 같은 URL을 이름만 다르게 두 번 등록할 수 있습니다. 하지만 이런 문제가 있습니다.
 
-- 연결마다 도구 전체(약 65개)가 복제됩니다. 워크스페이스가 2개면 약 130개, 3개면 약 195개가 됩니다.
+- 연결마다 도구 전체(약 75개)가 복제됩니다. 워크스페이스가 2개면 약 150개, 3개면 약 225개가 됩니다.
 - 연결마다 이름을 직접 붙여야 하고, Notion 로그인 화면에서 실제로 어느 워크스페이스를 골랐는지는 아무도 확인하지 않습니다. 그래서 `notion-work`라고 이름 붙인 연결이 개인 워크스페이스를 가리키고 있어도 모르고 지나갈 수 있습니다.
 - 모든 워크스페이스를 한 번에 검색하는 것처럼 워크스페이스를 넘나드는 기능이 없습니다.
 

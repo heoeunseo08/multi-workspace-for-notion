@@ -19443,7 +19443,7 @@ var StreamableHTTPClientTransport = class {
 
 // src/meta.ts
 var SERVER_NAME = "multi-workspace-for-notion";
-var SERVER_VERSION = "0.4.1";
+var SERVER_VERSION = "0.4.2";
 
 // src/notion.ts
 var NOTION_MCP_URL = new URL("https://mcp.notion.com/mcp");
