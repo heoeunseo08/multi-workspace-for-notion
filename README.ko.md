@@ -218,6 +218,8 @@ npm run dev -- list  # 소스에서 바로 CLI 실행
 npm run pack:mcpb    # Claude Desktop 확장
 ```
 
+배포할 때는 `package.json`, `manifest.json`, `.claude-plugin/plugin.json`, `src/meta.ts`의 버전을 올려 main에 커밋하고 `v0.4.3` 같은 태그를 푸시합니다. Release 워크플로가 CI를 돌리고 버전을 확인한 뒤 npm에 배포하고 `.mcpb`를 붙인 GitHub 릴리스를 만듭니다. Claude Code 플러그인은 main에서 바로 설치되므로 따로 배포할 것이 없습니다.
+
 | 파일 | 역할 |
 | --- | --- |
 | `src/index.ts` | 진입점. 인자가 없으면 MCP 서버, 있으면 CLI |

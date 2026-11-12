@@ -1,0 +1,51 @@
+name: Release
+
+# Push a tag like v0.4.3 on a main commit whose versions all say 0.4.3; this publishes npm and the GitHub release.
+# The Claude Code plugin needs no step here: it installs straight from main.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+
+  publish:
+    needs: ci
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # create the GitHub release
+      id-token: write # npm trusted publishing (no token stored) and provenance
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          cache: npm
+          registry-url: https://registry.npmjs.org
+      # Trusted publishing needs npm 11.5.1 or newer; Node 22 ships npm 10.
+      - run: npm install -g npm@11
+      - name: Check the tag is on main and matches every version
+        run: |
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main || { echo "::error::$GITHUB_REF_NAME is not on main"; exit 1; }
+          want="${GITHUB_REF_NAME#v}"
+          for got in \
+            "$(node -p 'require("./package.json").version')" \
+            "$(node -p 'require("./manifest.json").version')" \
+            "$(node -p 'require("./.claude-plugin/plugin.json").version')" \
+            "$(sed -n 's/.*SERVER_VERSION = "\(.*\)".*/\1/p' src/meta.ts)"; do
+            [ "$got" = "$want" ] || { echo "::error::version $got does not match tag $GITHUB_REF_NAME"; exit 1; }
+          done
+      - run: npm ci
+      - run: npm run check:bundle
+      - run: npm run pack:mcpb
+      - run: npm publish
+      - run: gh release create "$GITHUB_REF_NAME" multi-workspace-for-notion.mcpb --title "$GITHUB_REF_NAME" --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}

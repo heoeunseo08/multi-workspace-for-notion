@@ -220,6 +220,8 @@ npm run dev -- list  # CLI, from source
 npm run pack:mcpb    # Claude Desktop extension
 ```
 
+To release, set the new version in `package.json`, `manifest.json`, `.claude-plugin/plugin.json` and `src/meta.ts`, commit to main, then push a tag such as `v0.4.3`. The Release workflow runs CI, checks the versions, publishes to npm and creates the GitHub release with the `.mcpb`. The Claude Code plugin needs no release: it installs from main.
+
 | File | Role |
 | --- | --- |
 | `src/index.ts` | Entry point: MCP server without arguments, CLI otherwise |
